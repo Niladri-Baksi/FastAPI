@@ -255,3 +255,11 @@ def user_dashboard(current_user: dict = Depends(required_roles(["user"]))):
 @app.get("/admin/dashboard")
 def user_dashboard(current_user: dict = Depends(required_roles(["admin"]))):
     return {"message": "Welcome Admin"}
+
+
+'''
+In FastAPI, Depends() is used for Dependency Injection. It tells FastAPI:
+"Before executing this endpoint, run this function and provide its result to me."
+Without Depends: You would have to manually call functions and manage their results.
+With Depends: FastAPI automatically calls the required functions and injects their returned values into your endpoint.
+'''
